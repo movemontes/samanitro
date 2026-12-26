@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SamaNitro: plugin de master para Mac</title>
+<meta name="description" content="Coloque no canal master, dê play e gire um botão. Plugin AU e VST3 e programa para Mac, grátis.">
+<meta property="og:title" content="SamaNitro: dê um gás na sua mix">
+<meta property="og:description" content="Plugin de master para Mac. Coloque no canal master, dê play e gire um botão.">
+<meta property="og:image" content="https://movemontes.github.io/samanitro/img/capa.jpg">
+<meta property="og:url" content="https://movemontes.github.io/samanitro/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0e11">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/icone.png">
+<link rel="apple-touch-icon" href="img/icone.png">
+<link rel="preload" href="fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/painel.webp" as="image">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#inicio" aria-label="SamaNitro, início"><img src="img/samanitro-branco.svg" alt="SamaNitro" width="190" height="50"></a>
+  <nav aria-label="Seções"><a href="#pecas">Controles</a><a href="#ouvido">Comparar</a><a href="#onde">Onde usar</a></nav>
+  <a class="botao" href="#instalar">Instalar</a>
+</header>
+
+<main>
+<section class="abertura" id="inicio">
+  <div class="chamada">
+    <h1>Dê um gás na sua mix</h1>
+    <p>Coloque o SamaNitro no canal master, dê play e gire um botão. A música fica mais alta, cheia e aberta.</p>
+    <div class="acoes"><a class="botao grande" href="#instalar">Instalar no Mac</a></div>
+    <p class="miudo">Grátis, em plugin AU, plugin VST3 e programa.</p>
+  </div>
+  <div class="lugar">
+    <div class="aparelho" id="painel">
+      <img src="img/painel.webp" alt="Painel do SamaNitro: um botão grande cercado de fogo, com manetes, rodas, câmbio e registros em volta" width="1520" height="1432" fetchpriority="high">
+      <canvas class="pecas" aria-hidden="true"></canvas><canvas class="letras" aria-hidden="true"></canvas>
+    </div>
+    <p class="dica" id="dica">Pode mexer: gire o Nitro até o verde. Aqui é só o visual; o som está no plugin.</p>
+  </div>
+</section>
+
+<section class="pecas" id="pecas">
+  <h2>Cada controle tem a sua peça</h2>
+  <article class="larga">
+    <img src="img/cambio.webp" alt="Alavanca de câmbio com três posições" width="1248" height="540" loading="lazy">
+    <div><h3>Escolha para onde vai a força</h3><p>Engate <b>Soco</b> para a batida, <b>Corpo</b> para o grave e o calor, ou <b>Brilho</b> para o ar e a abertura.</p></div>
+  </article>
+  <article>
+    <img src="img/manetes.webp" alt="Manete de borracha em um trilho de metal" width="672" height="504" loading="lazy">
+    <div><h3>Voz na frente e Refrão cresce</h3><p>Uma manete percebe a voz e não deixa a mix engolir. A outra abre e sobe quando a música cresce.</p></div>
+  </article>
+  <article>
+    <img src="img/rodas.webp" alt="Três rodas de metal serrilhadas" width="1176" height="660" loading="lazy">
+    <div><h3>Grave, Médio e Agudo</h3><p>Três rodas para acertar o tom antes do efeito.</p></div>
+  </article>
+  <article class="larga virada">
+    <img src="img/registros.webp" alt="Três registros vermelhos, como os de gás" width="1300" height="459" loading="lazy">
+    <div><h3>Abra só o que precisa</h3><p><b>Cola</b> junta a mix, <b>Calor</b> esquenta o som e <b>Abertura</b> leva para os lados. Se uma parte passar do ponto, feche só o registro dela.</p></div>
+  </article>
+</section>
+
+<section class="ouvido" id="ouvido">
+  <h2>Para saber se melhorou de verdade</h2>
+  <p>Música mais alta sempre parece melhor. O SamaNitro ajuda você a não cair nessa.</p>
+  <dl>
+    <div><dt>Mesmo volume</dt><dd>Iguala a altura do resultado com a do original. Aí a comparação é do som, não do volume.</dd></div>
+    <div><dt>A e B</dt><dd>Guarda dois ajustes e troca na hora.</dd></div>
+    <div><dt>Recuo automático</dt><dd>Se a mix já tem grave, agudo ou abertura demais, ele alivia nessa parte.</dd></div>
+    <div><dt>Pontos de partida</dt><dd>Trap, Pop, Gospel, Funk e Acústico já vêm prontos, e dá para salvar os seus.</dd></div>
+  </dl>
+</section>
+
+<section class="onde" id="onde">
+  <h2>Onde usar</h2>
+  <dl>
+    <div><dt>Logic e outras DAWs</dt><dd>Coloque por último no canal master (no Logic, Stereo Out), em AU ou VST3.</dd></div>
+    <div><dt>Pro Tools</dt><dd>Abra o VST3 por dentro de um plugin que carrega outros, como o Blue Cat PatchWork.</dd></div>
+    <div><dt>Sem DAW</dt><dd>Abra o programa SamaNitro, em Aplicativos, e arraste uma música para a janela.</dd></div>
+  </dl>
+</section>
+
+<section class="instalar" id="instalar">
+  <div class="placa">
+    <h2>Instalar é colar uma linha</h2>
+    <p>Para atualizar, repita os passos: a versão nova entra no lugar da antiga. <span id="versao"></span></p>
+    <div class="linha">
+      <code id="comando">curl -fsSL https://movemontes.github.io/samanitro/instalar.sh | bash</code>
+      <button class="botao" id="copiar" type="button">Copiar</button>
+    </div>
+    <ol>
+      <li>Feche o Pro Tools, o Logic ou a DAW que estiver aberta.</li>
+      <li>Abra o Terminal: aperte <kbd>⌘</kbd> <kbd>espaço</kbd>, digite <b>Terminal</b> e aperte Enter.</li>
+      <li>Copie a linha acima, cole no Terminal e aperte Enter.</li>
+      <li>Quando aparecer <b>Pronto!</b>, abra a DAW.</li>
+    </ol>
+    <p class="resto">macOS 11 ou mais novo, em Mac Intel ou com chip Apple. O SamaNitro ainda está no começo: o som continua sendo afinado a cada versão.</p>
+    <details>
+      <summary>Prefiro baixar o arquivo</summary>
+      <p><a href="https://github.com/movemontes/samanitro/releases/latest/download/SamaNitro-Mac.zip">Baixar SamaNitro-Mac.zip</a> (cerca de 81 MB). Descompacte e siga o LEIA-ME. Não copie os plugins na mão: o macOS bloqueia plugins baixados pelo navegador, e é o instalador que resolve isso.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/sama-branco.svg" alt="Sama" width="105" height="46">
+  <p>O SamaNitro é um plugin da Sama. Seu áudio fica no seu Mac.</p>
+  <p><a href="https://movemontes.github.io/samatune/">Conheça o SamaTune</a><a href="https://github.com/movemontes/samanitro/releases">Todas as versões</a></p>
+</footer>
+<script type="module" src="site.js"></script>
+</body>
+</html>
