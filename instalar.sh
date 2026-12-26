@@ -7,7 +7,7 @@ principal() {
     local url="${SAMANITRO_ZIP:-https://github.com/movemontes/samanitro/releases/latest/download/SamaNitro-Mac.zip}"
     PASTA=$(mktemp -d) || return 1
     trap 'rm -rf "$PASTA"' EXIT
-    echo "Baixando o SamaNitro (cerca de 80 MB)..."
+    echo "Baixando o SamaNitro (cerca de 75 MB)..."
     if ! curl -fL --progress-bar "$url" -o "$PASTA/samanitro.zip"; then
         echo "Nao consegui baixar. Confira a internet e cole a linha de novo."; return 1
     fi
