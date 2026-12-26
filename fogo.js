@@ -4,7 +4,7 @@ const novo = () => new Float32Array(N);
 let u = novo(), v = novo(), u2 = novo(), v2 = novo(), t = novo(), t2 = novo();
 const p = novo(), dv = novo(), w = novo(), gas = novo(), frio = novo(), solido = new Uint8Array(N);
 const lim = (x, a, b) => x < a ? a : x > b ? b : x, suave = x => { x = lim(x, 0, 1); return x * x * (3 - 2 * x); };
-let tempo = 0, piloto = 0, voltas = 14, semente = 12345;
+let tempo = 0, piloto = 0, voltas = 9, semente = 12345;
 const acaso = () => { semente = (Math.imul(semente, 1664525) + 1013904223) >>> 0; return (semente >>> 8) / 16777216; };
 const h2 = (x, y) => { let n = (Math.imul(x, 374761393) + Math.imul(y, 668265263)) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) & 0xffffff) / 16777216; };
 function ruido(x, y) { const a = Math.floor(x), b = Math.floor(y); let f = x - a, g = y - b; f = f * f * (3 - 2 * f); g = g * g * (3 - 2 * g); return (h2(a, b) * (1 - f) + h2(a + 1, b) * f) * (1 - g) + (h2(a, b + 1) * (1 - f) + h2(a + 1, b + 1) * f) * g; }
@@ -58,7 +58,7 @@ let media = 0;
 onmessage = ({ data: { dt, F, pulso, aceso, quadros = 1 } }) => {
   const t0 = performance.now(); dt = Math.min(dt, .05);
   for (let q = 0; q < quadros; ++q) { piloto += ((aceso ? 1 : 0) - piloto) * Math.min(1, dt * 5); const partes = dt > .018 ? 2 : 1; for (let k = 0; k < partes; ++k) passo(dt / partes, F, pulso); }
-  media += ((performance.now() - t0) / quadros - media) * .1; voltas = media > 22 ? 7 : media > 14 ? 10 : 14;       // aparelho lento: menos conta
+  media += ((performance.now() - t0) / quadros - media) * .1; voltas = media > 14 ? 6 : 9;       // aparelho lento: menos conta
   const copia = t.slice(), soltas = new Float32Array(fag.flatMap(f => f.vida > 0 ? [f.x, f.y, f.ax, f.ay, f.vida, f.tam] : []));
   postMessage({ t: copia, soltas }, [copia.buffer, soltas.buffer]);
 };
